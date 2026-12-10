@@ -13,6 +13,6 @@ Publicado pelo GitHub Pages em https://plateia.app.br (arquivo `CNAME`).
 
 HTML e CSS puros, sem build: editar o arquivo e dar push já publica. O rodapé se repete em cada página; ao mudar, mude em todas.
 
-As prévias das reviews e os links de convite (que precisam de servidor) entram depois, provavelmente no Cloudflare Pages. Veja o [roteiro](https://github.com/plateia-app/app/blob/main/docs/produto.md).
+As prévias das reviews e os links de convite (que precisam de servidor) entram depois, provavelmente no Cloudflare Pages.
 
-Identidade visual: repositório [`marca`](https://github.com/plateia-app/marca).
+Cores, fontes e logo seguem a identidade visual do Plateia (Noite `#0E1020`, Pipoca `#FFC23D`, Bricolage Grotesque e Inter).
