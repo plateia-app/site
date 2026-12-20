@@ -100,3 +100,37 @@ footer {
 }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
 footer img.tmdb { height: 14px; vertical-align: middle; }
+
+/* Lista compartilhada (/lista/?id=...) */
+.lista .estado { color: var(--secundario); text-align: center; padding: 48px 0; }
+.lista .sobre { color: var(--secundario); margin: 28px 0 0; }
+.lista h1 { font-size: 36px; margin: 4px 0 8px; color: var(--pipoca); }
+.lista .descricao { margin: 0 0 4px; }
+.lista .descricao:empty { display: none; }
+.lista .contagem { color: var(--secundario); margin: 0 0 16px; font-size: 15px; }
+.itens { list-style: none; counter-reset: item; padding: 0; margin: 0 0 24px; }
+.itens li {
+  counter-increment: item;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--poltrona-clara);
+}
+.itens li::before {
+  content: counter(item);
+  min-width: 28px;
+  color: var(--pipoca);
+  font: 800 20px "Bricolage Grotesque", "Inter", sans-serif;
+}
+.itens img {
+  width: 60px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--poltrona);
+  flex: none;
+}
+.itens div { display: flex; flex-direction: column; }
+.itens span { color: var(--secundario); font-size: 15px; }
+.convite { margin-top: 8px; }
