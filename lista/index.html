@@ -70,7 +70,9 @@
   texto("dono", dados.dono.nome ? dados.dono.nome + " (@" + dados.dono.usuario + ")" : "@" + dados.dono.usuario);
   texto("descricao", dados.descricao || "");
   const n = dados.itens.length;
-  texto("contagem", n + (n === 1 ? " título" : " títulos"));
+  const c = dados.curtidas || 0;
+  texto("contagem", n + (n === 1 ? " título" : " títulos") +
+    (c > 0 ? " · ♥ " + c + (c === 1 ? " curtida" : " curtidas") : ""));
   document.title = dados.nome + " · Plateia";
   const lista = document.getElementById("itens");
   for (const item of dados.itens) {
