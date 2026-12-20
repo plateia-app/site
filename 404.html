@@ -12,14 +12,24 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Plateia">
-<meta property="og:title" content="Página não encontrada · Plateia">
-<meta property="og:description" content="Esta página não existe.">
+<meta property="og:title" content="Plateia · filmes e séries com a sua turma">
+<meta property="og:description" content="Registre o que você assistiu, dê nota e veja o que os amigos estão vendo.">
 <meta property="og:url" content="https://plateia.app.br/404.html">
 <meta property="og:image" content="https://plateia.app.br/img/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/estilo.css">
+<script>
+// Links curtos do app: plateia.app.br/u/vitor e plateia.app.br/lista/<id>
+// viram as páginas de verdade (/u/?u=vitor e /lista/?id=<id>).
+(() => {
+  const m = location.pathname.match(/^\/(u|lista)\/([^\/]+)\/?$/);
+  if (!m) return;
+  const chave = m[1] === "u" ? "u" : "id";
+  location.replace("/" + m[1] + "/?" + chave + "=" + encodeURIComponent(decodeURIComponent(m[2])));
+})();
+</script>
 </head>
 <body>
 <header class="topo">

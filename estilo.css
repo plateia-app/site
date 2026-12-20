@@ -134,3 +134,8 @@ footer img.tmdb { height: 14px; vertical-align: middle; }
 .itens div { display: flex; flex-direction: column; }
 .itens span { color: var(--secundario); font-size: 15px; }
 .convite { margin-top: 8px; }
+
+/* Convite pelo link do perfil (/u/?u=...) */
+.convite-perfil h1 { font-size: 36px; }
+.convite-perfil .selo { text-decoration: none; }
+.convite-perfil .selo[hidden] { display: none; }

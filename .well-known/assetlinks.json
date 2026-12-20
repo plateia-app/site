@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.app.plateia",
+      "sha256_cert_fingerprints": [
+        "A0:58:69:DF:56:A1:F4:BA:78:70:04:98:65:F8:89:25:42:A9:1A:A6:7C:1C:CE:F5:6B:10:C3:71:DC:28:28:5B"
+      ]
+    }
+  }
+]
