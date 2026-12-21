@@ -50,15 +50,22 @@
 </footer>
 <script>
 // Busca a lista na função pública do Plateia. Só aparecem listas em que o
-// dono ligou o link. Tudo entra na página como texto (nunca como HTML).
+// dono ligou o link, ou as listas prontas do Explorar (?pronta=saga-86311,
+// montadas com dados do TMDB). Tudo entra na página como texto (nunca HTML).
 (async () => {
   const estado = document.getElementById("estado");
-  const id = new URLSearchParams(location.search).get("id") || "";
+  const busca = new URLSearchParams(location.search);
+  const id = busca.get("id") || "";
+  const pronta = busca.get("pronta") || "";
   const falhar = (texto) => { estado.textContent = texto; };
-  if (!/^[0-9a-f-]{36}$/i.test(id)) return falhar("Essa lista não existe ou o link foi desligado.");
+  const funcoes = "https://wzjstuglyrubcrdkhtid.supabase.co/functions/v1/";
+  let endereco;
+  if (/^[a-z]+-[a-z0-9]+$/.test(pronta)) endereco = funcoes + "listas-prontas?id=" + encodeURIComponent(pronta);
+  else if (/^[0-9a-f-]{36}$/i.test(id)) endereco = funcoes + "lista-publica?id=" + encodeURIComponent(id);
+  else return falhar("Essa lista não existe ou o link foi desligado.");
   let dados;
   try {
-    const r = await fetch("https://wzjstuglyrubcrdkhtid.supabase.co/functions/v1/lista-publica?id=" + encodeURIComponent(id));
+    const r = await fetch(endereco);
     if (r.status === 404) return falhar("Essa lista não existe ou o link foi desligado.");
     if (!r.ok) throw new Error(r.status);
     dados = await r.json();
@@ -67,12 +74,18 @@
   }
   const texto = (elemento, valor) => { document.getElementById(elemento).textContent = valor; };
   texto("nome", dados.nome);
-  texto("dono", dados.dono.nome ? dados.dono.nome + " (@" + dados.dono.usuario + ")" : "@" + dados.dono.usuario);
+  if (dados.dono) {
+    texto("dono", dados.dono.nome ? dados.dono.nome + " (@" + dados.dono.usuario + ")" : "@" + dados.dono.usuario);
+  } else {
+    document.querySelector(".sobre").textContent = "Uma lista pronta do Plateia · dados do TMDB";
+  }
   texto("descricao", dados.descricao || "");
   const n = dados.itens.length;
   const c = dados.curtidas || 0;
+  const s = dados.salvas || 0;
   texto("contagem", n + (n === 1 ? " título" : " títulos") +
-    (c > 0 ? " · ♥ " + c + (c === 1 ? " curtida" : " curtidas") : ""));
+    (c > 0 ? " · ♥ " + c + (c === 1 ? " curtida" : " curtidas") : "") +
+    (s > 0 ? " · salva por " + s : ""));
   document.title = dados.nome + " · Plateia";
   const lista = document.getElementById("itens");
   for (const item of dados.itens) {
